@@ -5,7 +5,7 @@ Simple PowerShell script for running an SNMP walk against a target host using th
 ## What This Repo Contains
 
 - snmpWalk.ps1: main script
-- results/: optional generated CSV output folder (ignored by Git)
+- results/: generated CSV output folder (tracked folder, CSV files ignored by Git)
 
 ## Prerequisites
 
@@ -48,13 +48,16 @@ Export results to CSV:
 - Retry: retry count (default: 2)
 - ProbeOid: probe OID for connectivity check (default: 1.3.6.1.2.1.1.1.0)
 - StartOid: root OID for walk (default: 1.3.6.1)
-- ExportCsv: when set, writes CSV output to the script folder
+- ExportCsv: when set, writes CSV output to results/
 
 ## Notes
 
 - The script resolves hostnames to IPv4 before SNMP calls.
 - Probe failure does not stop execution; the walk still runs.
 - Some public demo endpoints can return Null for certain OIDs or rate-limit requests.
+- If the module is missing, the script prompts for install scope:
+  - CurrentUser: no admin rights required
+  - AllUsers: opens an elevated terminal and requires admin rights
 
 ## Example Troubleshooting
 
@@ -64,3 +67,6 @@ If you get empty results:
 2. Try a narrower StartOid (for example 1.3.6.1.2.1).
 3. Increase TimeoutMs and Retry.
 4. Confirm the endpoint allows your source IP.
+
+
+
