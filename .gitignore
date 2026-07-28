@@ -1,5 +1,5 @@
-results/
-*.csv
+results/*
+!results/.gitkeep
 .vscode/
 *.user
 *.tmp
