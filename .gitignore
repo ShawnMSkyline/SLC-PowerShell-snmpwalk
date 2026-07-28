@@ -1,5 +1,4 @@
-results/*
-!results/.gitkeep
+results/**
 .vscode/
 *.user
 *.tmp
